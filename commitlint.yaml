@@ -1,0 +1,27 @@
+rules:
+  - header-max-length
+  - header-trim
+  - type-enum
+  - scope-case
+  - description-full-stop
+  - body-max-length
+  - footer-max-length
+settings:
+  header-trim: {}
+  header-max-length:
+    argument: 72
+  type-enum:
+    argument: [build, ci, docs, feat, fix, perf, refactor, revert, test]
+  scope-case:
+    argument: kebab-case
+  description-full-stop:
+    argument: "."
+  body-max-length:
+    argument: 0
+  footer-max-length:
+    argument: 0
+# Replaces the defaults, which also skip "Revert ..." and "Initial commit".
+disable-default-ignores: true
+ignores:
+  - "^Merge "
+  - "^(amend|fixup|squash)! "

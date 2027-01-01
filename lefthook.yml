@@ -1,0 +1,16 @@
+min_version: 2.3.3
+assert_lefthook_installed: true
+lefthook: go tool lefthook
+
+pre-commit:
+  jobs:
+    - name: betterleaks
+      run: bash -o pipefail -c 'git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | go tool betterleaks stdin --git-diff --redact --no-banner'
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: go tool commitlint lint --config commitlint.yaml --message {1}
+    - name: lowercase-description
+      run: "! head -n1 {1} | grep -q -E '^[a-z]+(\\([^)]*\\))?!?: [[:upper:]]'"
+      fail_text: start the description with a lowercase imperative verb
